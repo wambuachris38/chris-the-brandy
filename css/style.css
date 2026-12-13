@@ -1,0 +1,452 @@
+
+/* =================================
+   CHRIS THE BRANDY
+   Main Website Styles
+================================= */
+
+/* 1. Global Settings */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #ffffff;
+    color: #172B4D;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* 2. Navigation */
+
+.header {
+    width: 100%;
+    background: #ffffff;
+    padding: 20px 8%;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    color: #172B4D;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: #F07824;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #F07824;
+}
+
+.nav-button {
+    background: #F07824;
+    color: white;
+    padding: 11px 22px;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.nav-button:hover,
+.primary-button:hover {
+    background: #d96313;
+    transform: translateY(-2px);
+}
+
+/* 3. Hero Section */
+
+.hero {
+    min-height: 580px;
+    padding: 90px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    background: #F8F9FC;
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 600px;
+}
+
+.eyebrow {
+    color: #F07824;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 6vw, 76px);
+    line-height: 1.1;
+    font-weight: 800;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: #F07824;
+}
+
+.hero-description {
+    color: #667085;
+    font-size: 17px;
+    max-width: 500px;
+    margin-bottom: 32px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.primary-button,
+.secondary-button {
+    display: inline-block;
+    padding: 14px 24px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.primary-button {
+    background: #F07824;
+    color: white;
+}
+
+.secondary-button {
+    border: 1px solid #172B4D;
+    color: #172B4D;
+}
+
+.secondary-button:hover {
+    background: #172B4D;
+    color: white;
+}
+
+/* 4. Hero Brand Card */
+
+.hero-visual {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.brand-card {
+    width: 100%;
+    max-width: 390px;
+    min-height: 350px;
+    padding: 40px;
+    background: #172B4D;
+    color: white;
+    border-radius: 18px;
+    box-shadow: 0 20px 50px rgba(23, 43, 77, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.brand-card p {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #F07824;
+    font-weight: bold;
+}
+
+.brand-card h2 {
+    font-size: 35px;
+    line-height: 1.2;
+    margin-top: 35px;
+}
+
+.brand-symbol {
+    font-size: 100px;
+    font-weight: 900;
+    color: #F07824;
+    text-align: right;
+    line-height: 1.3;
+}
+
+.brand-card span {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* 5. Services Section */
+
+.services {
+    padding: 90px 8%;
+    text-align: center;
+}
+
+.section-heading {
+    margin-bottom: 45px;
+}
+
+.section-heading h2,
+.about h2,
+.contact h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.section-heading p:last-child {
+    color: #667085;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.service-card {
+    padding: 35px 22px;
+    border: 1px solid #EAECF0;
+    border-radius: 12px;
+    text-align: left;
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    border-color: #F07824;
+}
+
+.service-card h3 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    color: #667085;
+    font-size: 14px;
+}
+
+/* 6. About Section */
+
+.about {
+    padding: 90px 12%;
+    text-align: center;
+    background: #F8F9FC;
+}
+
+.about p:last-child {
+    max-width: 750px;
+    margin: 20px auto 0;
+    color: #667085;
+}
+
+/* 7. Contact Section */
+
+.contact {
+    padding: 90px 8%;
+    text-align: center;
+}
+
+.contact p:not(.eyebrow) {
+    color: #667085;
+    margin-bottom: 25px;
+}
+
+/* 8. Footer */
+
+.footer {
+    background: #172B4D;
+    color: white;
+    padding: 35px 8%;
+    text-align: center;
+}
+
+.footer h3 {
+    color: #F07824;
+    margin-bottom: 10px;
+}
+
+.footer p {
+    font-size: 13px;
+    color: #D0D5DD;
+    margin-top: 8px;
+}
+
+/* 9. Responsive Design */
+
+@media (max-width: 900px) {
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .header {
+        padding: 18px 5%;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .nav-button {
+        display: none;
+    }
+
+    .hero {
+        padding: 65px 6%;
+    }
+
+    .hero h1 {
+        font-size: 46px;
+    }
+
+    .brand-card {
+        padding: 28px;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .services,
+    .about,
+    .contact {
+        padding: 65px 6%;
+    }
+
+    .section-heading h2,
+    .about h2,
+    .contact h2 {
+        font-size: 29px;
+    }
+}
+
+/* AI BRAND GENERATOR */
+
+.generator {
+    padding: 90px 8%;
+    background: #F8F9FC;
+}
+
+.generator-container {
+    max-width: 950px;
+    margin: 40px auto 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.generator-form,
+.generator-results {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #EAECF0;
+}
+
+.generator-form label {
+    display: block;
+    margin: 18px 0 8px;
+    font-weight: bold;
+}
+
+.generator-form input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #D0D5DD;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.generator-form button {
+    width: 100%;
+    margin-top: 25px;
+    border: none;
+    cursor: pointer;
+}
+
+.generator-results h3 {
+    margin-bottom: 25px;
+}
+
+.result-item {
+    padding: 18px;
+    background: #F8F9FC;
+    border-left: 4px solid #F07824;
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
+
+.result-item h4 {
+    margin-bottom: 8px;
+    color: #F07824;
+}
+
+.result-item p {
+    color: #667085;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+    .generator-container {
+        grid-template-columns: 1fr;
+    }
+}
