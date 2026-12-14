@@ -1,6 +1,6 @@
-
 export default async function handler(req, res) {
   if (req.method !== "POST") {
+    res.setHeader("Allow", "POST");
     return res.status(405).json({ error: "Method not allowed." });
   }
 
@@ -24,6 +24,7 @@ export default async function handler(req, res) {
   }
 
   if (!process.env.OPENAI_API_KEY) {
+    console.error("OPENAI_API_KEY is not configured for this deployment.");
     return res.status(500).json({
       error: "The AI service is not configured yet."
     });
@@ -39,28 +40,57 @@ export default async function handler(req, res) {
       body: JSON.stringify({
         model: "gpt-6-luna",
         instructions:
-          "You are a professional brand strategist. Create original, clear and memorable branding. Return valid JSON only, with exactly these string fields: brandName, tagline, description.",
-        input: `Create a brand identity for this business:
+          "You are a professional brand strategist. Create original, specific and memorable branding. Return a JSON object that follows the requested schema. Do not use generic template phrases. Make the result distinctive to the business and its industry.",
+        input: `Create a brand identity for this business.
+
 Business name: ${business.trim()}
 Industry: ${industry.trim()}
 
-Return JSON with:
-- brandName: a polished brand name
-- tagline: a memorable short tagline
-- description: a compelling two-sentence brand description`,
+Create:
+- brandName: a polished, distinctive brand name that retains or thoughtfully develops the supplied business identity.
+- tagline: a memorable, concise tagline tailored to this business.
+- description: a compelling two-sentence description explaining its value and audience.`,
         text: {
-          format: { type: "json_object" }
+          format: {
+            type: "json_schema",
+            name: "brand_identity",
+            strict: true,
+            schema: {
+              type: "object",
+              properties: {
+                brandName: { type: "string" },
+                tagline: { type: "string" },
+                description: { type: "string" }
+              },
+              required: ["brandName", "tagline", "description"],
+              additionalProperties: false
+            }
+          }
         },
-        max_output_tokens: 400
+        max_output_tokens: 500
       })
     });
 
     const data = await response.json();
 
     if (!response.ok) {
-      console.error("OpenAI API error:", data.error?.message || "Request failed");
+      // Log the provider's diagnostic message, never the API key.
+      console.error("OpenAI API error:", {
+        status: response.status,
+        message: data.error?.message || "Request failed"
+      });
       return res.status(502).json({
-        error: "The AI service could not complete your request."
+        error: "The AI service could not complete your request. Please try again shortly."
+      });
+    }
+
+    if (data.status !== "completed") {
+      console.error("OpenAI response was not completed:", {
+        status: data.status,
+        details: data.incomplete_details || null
+      });
+      return res.status(502).json({
+        error: "The AI response was incomplete. Please try again."
       });
     }
 
@@ -70,14 +100,34 @@ Return JSON with:
       .map(item => item.text)
       .join("");
 
+    if (!outputText) {
+      console.error("OpenAI returned no output text.");
+      return res.status(502).json({
+        error: "The AI returned an empty response. Please try again."
+      });
+    }
+
     const result = JSON.parse(outputText);
+    const fields = ["brandName", "tagline", "description"];
 
-    return res.status(200).json(result);
+    if (!fields.every(field =>
+      typeof result[field] === "string" && result[field].trim()
+    )) {
+      console.error("OpenAI returned an invalid brand identity structure.");
+      return res.status(502).json({
+        error: "The AI returned an incomplete brand identity. Please try again."
+      });
+    }
 
+    return res.status(200).json({
+      brandName: result.brandName.trim(),
+      tagline: result.tagline.trim(),
+      description: result.description.trim()
+    });
   } catch (error) {
     console.error("Brand generation error:", error.message);
     return res.status(500).json({
-      error: "Something went wrong while generating your brand."
+      error: "Something went wrong while generating your brand. Please try again."
     });
   }
 }
