@@ -1,31 +1,50 @@
 
-document.addEventListener("DOMContentLoaded", function () {
 
-    const generateButton = document.getElementById("generateBtn");
+document.addEventListener("DOMContentLoaded", () => {
+  const businessInput = document.getElementById("businessName");
+  const industryInput = document.getElementById("industry");
+  const generateBtn = document.getElementById("generateBtn");
 
-    if (!generateButton) {
-        console.error("Generate button not found!");
-        return;
+  const brandNameOutput = document.getElementById("brandName");
+  const taglineOutput = document.getElementById("tagline");
+  const descriptionOutput = document.getElementById("description");
+
+  generateBtn.addEventListener("click", async () => {
+    const business = businessInput.value.trim();
+    const industry = industryInput.value.trim();
+
+    if (!business || !industry) {
+      alert("Please enter your business name and industry.");
+      return;
     }
 
-    generateButton.addEventListener("click", function () {
+    generateBtn.disabled = true;
+    generateBtn.textContent = "Generating...";
 
-        const business = document.getElementById("businessName").value.trim();
-        const industry = document.getElementById("industry").value.trim();
+    try {
+      const response = await fetch("/api/generate", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ business, industry })
+      });
 
-        if (!business || !industry) {
-            alert("Please enter your business name and industry.");
-            return;
-        }
+      const result = await response.json();
 
-        const brandName = generateBrandName(business, industry);
-        const tagline = generateTagline(business);
-        const description = generateBrandDescription(business, industry);
+      if (!response.ok) {
+        throw new Error(result.error || "Brand generation failed.");
+      }
 
-        document.getElementById("brandName").textContent = brandName;
-        document.getElementById("tagline").textContent = tagline;
-        document.getElementById("description").textContent = description;
+      brandNameOutput.textContent = result.brandName;
+      taglineOutput.textContent = result.tagline;
+      descriptionOutput.textContent = result.description;
 
-    });
-
+    } catch (error) {
+      alert(error.message);
+    } finally {
+      generateBtn.disabled = false;
+      generateBtn.textContent = "Generate Brand";
+    }
+  });
 });
